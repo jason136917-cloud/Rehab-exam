@@ -1,59 +1,270 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#103f42"><title>復專練習室・PM&R</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123f43"><title>復專練習室 · 2.0</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#173639;font:16px/1.65 system-ui,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}main,header{max-width:790px;margin:auto;padding:18px}header,.row,nav,.stats{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font-size:19px;font-weight:750;padding-bottom:0}header b{background:#11695e;padding:6px 9px;border-radius:11px;color:white;margin-right:7px;font-size:15px}button,select,label.file{display:inline-block;cursor:pointer;font:inherit;font-size:15px;color:inherit;background:white;border:1px solid #d7e2df;padding:11px 14px;border-radius:13px;min-height:46px}button:active{transform:scale(.99)}button:disabled{cursor:default;opacity:.6}button:focus-visible,select:focus-visible{outline:3px solid orange}button.primary,.file.primary{background:#106b5e;color:white;border:none;font-weight:700}.wide,select{width:100%}.hero,article{border-radius:21px;padding:22px;margin-bottom:16px;background:white;border:1px solid #e1e8e4}.hero{background:#103f42;color:white;border:0}.hero small{color:#abdfd1;letter-spacing:1px}.hero strong{font-size:28px;display:block;line-height:1.4}.hero .primary{background:#bceacf;color:#103f42}h1,h2,h3,p{margin:0 0 12px}h1{font-size:26px}h2{font-size:20px}h3{font-size:17px}small,.sub,summary{font-size:14px;color:#536d70}summary{cursor:pointer;padding:10px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.grid label{min-width:0;color:#456566;font-size:14px}select{margin-top:5px;color:#183537}progress{width:100%;height:10px;accent-color:#46b496;margin:12px 0}nav{gap:4px;margin:0 0 15px}nav button{flex:1;border:none;background:transparent;padding:9px 3px;font-weight:700}nav .on,.chip{background:#d8eee5;color:#105d50}.chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size:14px}.stem{font-weight:650;font-size:19px;line-height:1.75;margin:16px 0}.opt{width:100%;display:flex;align-items:baseline;text-align:left;font-size:16px;gap:12px;line-height:1.65;margin-top:10px}.opt b{flex:none;text-align:center;background:#edf2f1;width:30px;line-height:30px;border-radius:9px}.opt:disabled{opacity:1}.yes,.no{padding:13px;border-radius:13px;margin:12px 0}.yes{color:#075f4a;background:#e1f6e9;border-color:#54ad89}.no{background:#fff0e9;border-color:#df835d;color:#993b1c}img{display:block;max-width:100%;max-height:65vh;margin:12px auto;cursor:zoom-in}.ex img{width:100%;max-height:none}dialog{padding:5px;border:0;border-radius:12px;width:97vw;max-width:97vw}dialog::backdrop{background:#10272acc}dialog img{max-height:none;max-width:none;width:100%;margin:0}dialog div{overflow:auto;max-height:78vh}footer{position:sticky;bottom:0;padding:10px 0 max(10px,env(safe-area-inset-bottom));background:#f3f6f4}.item{border-top:1px solid #e4ebe9;padding:13px 0}.item button{width:100%;text-align:left;margin-top:6px}input{display:none}.file{margin:5px 4px 5px 0}#alert{color:#923611;text-align:center}.text{white-space:pre-wrap} @media(max-width:540px){main,header{padding:12px}header{padding-bottom:0}.hero,article{padding:16px}.opt{padding:11px;gap:9px}.hero strong{font-size:24px}.stats small{font-size:13px}.stem{font-size:18px}}
+*{box-sizing:border-box}body{--bg:#eff4f2;--paper:#fff;--ink:#173d41;--mut:#536d70;--line:#d9e5e1;--accent:#096c60;--tint:#d9f3e9;--bad:#9f3d18;--warn:#ffebdd;margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}body.dark{color-scheme:dark;--bg:#101d22;--paper:#1a2b31;--ink:#e2f0ed;--mut:#aac4c1;--line:#35494c;--accent:#88e8ce;--tint:#164b44;--bad:#ffbc95;--warn:#502e24}
+header,main{max-width:840px;margin:auto;padding:16px}header,.row,nav,.stats,footer{display:flex;justify-content:space-between;gap:8px;align-items:center}header{padding-bottom:0;font-weight:bold}header b,.chip{display:inline-block;padding:4px 10px;font-size:14px;border-radius:10px;color:var(--accent);background:var(--tint)}button,select,input,textarea,.file{cursor:pointer;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:13px;background:var(--paper);color:inherit;padding:10px 13px;min-height:46px}button:disabled{opacity:.55;cursor:default}button:active{transform:scale(.99)}.primary,.file{background:#096c60;color:white;font-weight:650;border:0}.file{display:inline-block;margin:5px 0}select,input,textarea,.wide{width:100%}textarea,input{cursor:text}input[type=file]{display:none}
+article,.hero{background:var(--paper);padding:21px;border-radius:20px;border:1px solid var(--line);margin-bottom:14px}.hero{background:linear-gradient(120deg,#103d41,#155955);color:#f6fffc;border:0}.hero small{color:#c0e6da}.hero button{color:#113e42;background:#bff4d9;border:none}.hero .stats{margin:14px 0}.stats strong{display:block;font-size:25px}.hero progress{accent-color:#91e5bf}progress{width:100%;height:10px;accent-color:#119079}h1,h2,h3,p{margin:0 0 10px}h1{font-size:25px}h2{font-size:20px}h3{font-size:17px}small,label,summary,.mut{font-size:14px;color:var(--mut)}summary{cursor:pointer;padding:9px 0}nav{margin-bottom:15px;gap:2px}nav button{flex:1;border:none;background:transparent;font-weight:650;padding:7px 0;font-size:15px}.on,.yes,button.yes:disabled{background:var(--tint);color:var(--accent)}.no{background:var(--warn);color:var(--bad)}.block{padding:12px;border-radius:12px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}select,input{margin-top:4px;color:var(--ink)}.item{border-top:1px solid var(--line);padding:12px 0}.item button{text-align:left}.stem,.opt,.text{font-size:var(--sz,18px);line-height:1.75;white-space:pre-wrap}.stem{font-weight:650;margin:14px 0}.opt{width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;margin:9px 0}.opt b{min-width:28px;text-align:center;border:1px solid var(--line);border-radius:9px}.opt:disabled{opacity:1}img{display:block;max-width:100%;margin:10px auto;cursor:zoom-in}.ex img{width:100%}dialog{border:0;border-radius:16px;padding:12px;max-width:96vw;width:750px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#081619bc}#viewer{overflow:auto;max-height:75vh}#viewer img{max-width:none;width:100%}.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(49px,1fr));gap:5px;margin:10px 0}.map button{padding:4px}.flag{border:2px solid #d59434}.here{outline:2px solid var(--accent)}footer{position:sticky;bottom:0;background:var(--bg);padding:10px 0 max(10px,env(safe-area-inset-bottom))}footer button{flex:1}.tools{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tools button{font-size:14px;padding:7px 10px}#msg{text-align:center;color:var(--bad)}.bars{display:flex;gap:6px;align-items:end}.bars>div{flex:1;text-align:center;font-size:12px}.bars i{display:block;margin:5px auto;width:65%;border-radius:6px;background:#33ae92}#clock{font-variant-numeric:tabular-nums;font-weight:bold}.graph{background:var(--bg);border-radius:10px;height:7px;margin:8px 0}.graph i{display:block;height:100%;background:#2eac91;border-radius:10px}
+@media(max-width:540px){header,main{padding:10px}header{padding-bottom:0;font-size:15px}article,.hero{padding:15px}.opt{padding:9px}.stats strong{font-size:21px}.stats small{font-size:13px}button{padding:9px}nav button{font-size:14px}.row{flex-wrap:wrap}select{padding:8px}}
 </style>
-<header><span><b>PM&R</b>復專練習室</span><button onclick="home()">練習首頁</button></header><div id="alert"></div><main id="app">讀取中…</main><dialog id="zoom"><section class="row"><button onclick="big.style.width=big.style.width=='220%'?'100%':'220%'">放大／縮小</button><button onclick="zoom.close()">關閉</button></section><div><img id="big"></div></dialog>
-<input id="bankFile" type="file"><input id="recordFile" type="file">
+<header><span><b>PM&R</b> 復專練習室 <small>2.0</small></span><button onclick="home()">首頁</button></header><div id="msg"></div><small style="display:block;text-align:center" id="syncTag"></small><main id="app">讀取中…</main><dialog id="pop"></dialog><input type="file" id="bankFile"><input type="file" id="recordFile">
 <script>
 const $=id=>document.getElementById(id),app=$('app'),letters='ABCDE',cats={ADL:'日常活動與職能治療',AMP:'截肢',ART:'風濕與關節炎',BMC:'生物力學',CP:'兒童復健',CR:'心臟復健',CVA:'腦中風',ED:'電學診斷',EP:'運動生理',FES:'功能性電刺激',GER:'老年復健',NB:'神經性膀胱',ORR:'骨科復健',ORT:'輔具與矯具',PM:'物理因子治療',PN:'神經與周邊神經',PR:'肺部復健',RN:'復健護理',REH:'復健概論',SM:'運動醫學',SCI:'脊髓損傷',SPE:'語言與吞嚥',TBI:'腦外傷',WC:'輪椅處方',US:'超音波',CAN:'癌症復健',Pain:'疼痛','E&L':'醫學倫理與法律',PRO:'義肢'}
-let B=[],by={},db,S={r:{},run:null},tab=0,y='',c='',mode='random',size=10
-const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),stat=q=>S.r[q.id]||{w:0,g:0,s:0,f:false},weak=q=>stat(q).w&&stat(q).s<2,repeat=q=>stat(q).w>=2,rate=(g,n)=>n?Math.round(g/n*100)+'%':'—',save=()=>{try{localStorage.setItem('pmr1',JSON.stringify(S))}catch{$('alert').textContent='無法儲存，請匯出進度。'}},show=s=>{app.innerHTML=s;scrollTo(0,0)}
-function load(data){if(!Array.isArray(data)||data.length!==797||!data.every(q=>/^11[1-4]-\d{3}$/.test(q.id)&&Object.hasOwn(cats,q.c)&&q.o.length===5&&/^[A-E]$/.test(q.a)&&Number.isInteger(q.p)&&[...q.e,...q.f].every(s=>/^[a-zA-Z0-9+/=]+$/.test(s))))throw Error();B=data;by=Object.fromEntries(B.map(q=>[q.id,q]));home()}
-function fileButton(){return '<label class="file primary" for="bankFile">匯入私人題庫</label>'}
-function home(t=0){tab=t
-if(!B.length)return show('<div class="hero"><small>111 — 114 年度　／　復健科專科醫師</small><h1>今天想練幾題？</h1><p>797 題歷屆試題，含原版圖解與個人錯題本。</p>'+fileButton()+'</div><article><h2>第一次使用</h2>選取下載好的 Rehab_111-114.json。題庫與紀錄只保存在這個瀏覽器，匯入時請稍候。<p class="sub">若檔案存取受限，可在 Safari 或 Chrome 開啟本頁。</p></article>')
-let r=B.map(stat),g=r.reduce((v,x)=>v+x.g,0),n=g+r.reduce((v,x)=>v+x.w,0),done=r.filter(x=>x.w+x.g).length
-show('<section class="hero"><small>111 — 114 年度　 /　個人進度</small><progress value="'+done+'" max="'+B.length+'"></progress><div class="stats">'+[[done+'<small> / '+B.length+'</small>','已練題數'],[rate(g,n),'累計答對率'],[B.filter(repeat).length,'錯兩次以上']].map(([v,l])=>'<div><strong>'+v+'</strong><small>'+l+'</small></div>').join('')+'</div>'+(S.run?'<button class="primary wide" style="margin-top:18px" onclick="quiz()">繼續上次練習　'+(S.run.i+1)+' / '+S.run.ids.length+' →</button>':'')+'</section><nav>'+['開始練習','錯題本','科別統計','資料管理'].map((s,i)=>'<button class="'+(i==t?'on':'')+'" onclick="home('+i+')">'+s+'</button>').join('')+'</nav><article id="panel"></article>')
-let P=$('panel')
-if(t===0){
-let select=(l,id,arr,val)=>'<label>'+l+'<select id="'+id+'" onchange="update()">'+arr.map(([v,k])=>'<option value="'+v+'" '+(v==val?'selected':'')+'>'+k+'</option>').join('')+'</select></label>'
-P.innerHTML='<h2>設定本回練習</h2><div class="grid">'+select('考試年度','yr',[['','全部年度'],...[114,113,112,111].map(i=>[i,i+' 年'])],y)+select('主題','cat',[['','全部主題'],...Object.entries(cats).filter(([v])=>B.some(q=>q.c===v)).map(([v,k])=>[v,k+' · '+v])],c)+select('練習方式','mode',[['random','隨機抽題'],['seq','依題號練習'],['new','尚未作答'],['weak','待加強'],['repeat','重複答錯'],['fav','已收藏']],mode)+select('每回題數','size',[5,10,20,50,100,999].map(v=>[v,v==999?'全部':v+' 題']),size)+'</div><p class="sub" id="info"></p><button id="go" class="wide primary" onclick="start(pool())"></button>';update()
-}else if(t===1){
-let list=B.filter(q=>stat(q).w).sort(rank)
-P.innerHTML='<h2>待加強 '+list.filter(weak).length+' 題</h2><p class="sub">答錯後，連續答對兩次即移出待加強清單。歷史錯次仍會保留，優先練習錯得最多的題目。</p>'+(list.length?'<button class="primary wide" onclick="start(B.filter(weak).sort(rank).slice(0,10))" '+(list.some(weak)?'':'disabled')+'>加強練習 · 最多 10 題</button>'+list.map(q=>'<div class="item"><small>'+q.id+'　'+cats[q.c]+'　錯 '+stat(q).w+' 次 · '+(weak(q)?'連對 '+stat(q).s+' 次':'已熟練')+'</small><button onclick="start([by[\''+q.id+'\']])">'+esc(q.q.slice(0,52))+'…</button></div>').join(''):'完成作答後，錯題會自動列在這裡。')
-}else if(t===2){P.innerHTML='<h2>主題答對率</h2><p class="sub">計入每次作答，點選主題可直接設定練習。</p>'+[...new Set(B.map(q=>q.c))].map(k=>{let b=B.filter(q=>q.c===k),g=0,n=0;for(let q of b){let r=stat(q);g+=r.g;n+=r.g+r.w}return '<div class="item row"><button onclick="c=\''+k+'\';y=\'\';mode=\'random\';home()">'+cats[k]+' · '+b.length+' 題</button><small style="min-width:100px;text-align:right">'+rate(g,n)+'<br>'+g+' / '+n+' 次</small></div>'}).join('')}
-else P.innerHTML='<h2>備份與轉移</h2><p>紀錄僅存在此瀏覽器。清除網站資料、換裝置或改用其他瀏覽器前，請先備份。</p><button class="primary" onclick="backup()">匯出進度</button> <label class="file" for="recordFile">還原進度</label><hr><p>已匯入 797 題。114 年原檔缺第 69–71 題。答案依講義標示，題目、圖表及法規請以原年度資料為準。</p>'+fileButton()
+const notices={'112-072':'題首為 A，詳解提及 D 也可能成立。','112-083':'題首為 C，詳解開頭寫 E，但結論為 frail（C）。','113-020':'原稿答案標為 A?。','114-093':'原稿答案標為 D?。'}
+const key='pmr2',esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),pct=(g,n)=>n?Math.round(100*g/n)+'%':'—',day=(offset=0)=>{let d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')},idOk=id=>typeof id==='string'&&Object.hasOwn(by,id)
+let B=[],by={},db,S,tab=0,year='',cat='',mode='random',size=10,mins=180,exam=false,search='',filter='weak',page=0,review=-1,dirty=false,stamp='',saving=false
+const rec=id=>S.r[id]||{g:0,w:0,s:0,f:false},edit=id=>S.r[id]??=rec(id),weak=id=>rec(id).w>0&&rec(id).s<2,due=id=>!excluded(id)&&(rec(id).due?rec(id).due<=day():weak(id)),excluded=id=>rec(id).exclude??!!notices[id],solution=id=>rec(id).ans||by[id].a,rate=arr=>pct(arr.filter(Boolean).length,arr.length)
+function save(){S.updated=Math.max(Date.now(),(stamp||0)+1);try{let prev=localStorage.getItem(key);if(prev&&JSON.parse(prev).updated>stamp){$('msg').textContent='另一分頁有新進度，請重新整理以避免覆寫。';return}localStorage.setItem(key,JSON.stringify(S));stamp=S.updated;dirty=true;schedule()}catch{$('msg').textContent='儲存失敗，請立即匯出進度。'}}
+function normalize(x){
+ if(!x||typeof x.r!=='object'||!x.r||Array.isArray(x.r))throw Error()
+ for(let [id,v] of Object.entries(x.r)){
+ if(!idOk(id)||![v.g,v.w,v.s].every(n=>Number.isSafeInteger(n)&&n>=0)||v.ans&&!letters.split('').includes(v.ans)||v.note!=null&&typeof v.note!=='string')throw Error()
+ }
+ let r=x.run
+ if(r){if(!Array.isArray(r.ids)||!r.ids.every(idOk)||!Number.isInteger(r.i)||!r.ids[r.i]||!Array.isArray(r.picks)||r.picks.some(l=>l!=null&&!letters.split('').includes(l)))throw Error()
+ r.flags??={};r.done??={};r.initial??=r.ids.length
+ if(!r.v){r.picks.forEach((p,i)=>{if(p)r.done[i]={a:by[r.ids[i]].a,skip:false}});r.v=2}}
+ x.history??=[];x.cursor??={};x.exams??=[]
+ if(!Array.isArray(x.history)||!Array.isArray(x.exams)||typeof x.cursor!=='object'||!x.history.every(h=>Array.isArray(h)&&idOk(h[1])&&typeof h[0]==='string'))throw Error()
+ for(let v of [x.run,x.last]){
+ if(!v)continue
+ if(!Array.isArray(v.ids)||!v.ids.length||v.ids.length>1594||!v.ids.every(idOk)||!Number.isInteger(v.initial)||v.initial<1||v.initial>v.ids.length||!Array.isArray(v.picks)||v.picks.length>v.ids.length||v.picks.some(l=>l!=null&&!letters.split('').includes(l))||!v.done||!v.flags||typeof v.done!=='object'||typeof v.flags!=='object')throw Error()
+ for(let [k,d] of Object.entries(v.done))if(!v.ids[k]||!letters.split('').includes(d.a))throw Error()
+ if(v===x.last&&v.ids.some((_,i)=>!v.done[i]))throw Error()
+ if(v.seq&&(!Array.isArray(v.seq.list)||!v.seq.list.every(idOk)||!/^\d*_[A-Za-z&]*$/.test(v.seq.k)))throw Error()
+ if(v.end&&!Number.isFinite(v.end))throw Error()
 }
-function rank(a,b){return Number(!!weak(b))-Number(!!weak(a))||stat(b).w-stat(a).w||stat(a).s-stat(b).s}
-function pool(){return B.filter(q=>(!y||q.id.startsWith(y))&&(!c||q.c==c)&&({new:!stat(q).w&&!stat(q).g,weak:weak(q),repeat:repeat(q),fav:stat(q).f,random:true,seq:true})[mode])}
-function update(){y=$('yr').value;c=$('cat').value;mode=$('mode').value;size=+$('size').value;let n=pool().length;$('info').textContent='符合條件共 '+n+' 題'+(mode==='repeat'?'，含已熟練的歷史錯題':'');$('go').disabled=!n;$('go').textContent=n?'開始練習　'+Math.min(n,size)+' 題 →':'目前沒有符合的題目'}
-function start(b){if(!b.length||S.run&&!confirm('開始新回合會取代未完成的回合，已作答的統計會保留。'))return
-if(['repeat','weak'].includes(mode))b.sort(rank)
-else if(mode!='seq')for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}
-S.run={ids:b.slice(0,size).map(q=>q.id),i:0,picks:[]};save();quiz()}
-function current(){return by[S.run.ids[S.run.i]]}
-function pics(arr){return arr.map(s=>'<img alt="點圖放大" src="data:image/webp;base64,'+s+'" onclick="big.src=this.src;big.style.width=\'100%\';zoom.showModal()">').join('')}
+if(x.updated!=null&&!Number.isFinite(x.updated))throw Error()
+return x
+}
+function prefs(){document.body.classList.toggle('dark',!!S.dark);document.body.style.setProperty('--sz',([16,18,20,22].includes(S.font)?S.font:18)+'px')}
+function show(html){$('pop').close();app.innerHTML=html;scrollTo(0,0)}
+function popup(html){$('pop').innerHTML='<div class="row"><b>復專練習室</b><button onclick="$(\'pop\').close()">關閉</button></div>'+html;if(!$('pop').open)$('pop').showModal();$('pop').scrollTop=0}
+function modalImage(img){popup('<button onclick="$(\'viewer\').firstChild.style.width=$(\'viewer\').firstChild.style.width===\'220%\'?\'100%\':\'220%\'">放大／縮小</button><div id="viewer"><img alt="原卷圖片"></div>');$('viewer').firstChild.src=img.src}
+function pics(arr){return arr.map(s=>'<img alt="點圖放大" src="data:image/webp;base64,'+s+'" onclick="modalImage(this)">').join('')}
+function options(arr,val){return arr.map(([v,t])=>`<option value="${v}" ${v==val?'selected':''}>${esc(t)}</option>`).join('')}
+function select(l,id,arr,val,action='update()'){return `<label>${l}<select id="${id}" onchange="${action}">${options(arr,val)}</select></label>`}
+const topics=()=>[...new Set(B.map(q=>q.c))],years=[['','全部年度'],...[114,113,112,111].map(y=>[y,y+' 年'])],modes=[['random','隨機抽題'],['seq','依題號續練'],['new','未作答'],['due','到期複習'],['weak','待加強'],['repeat','重複答錯'],['guess','不確定'],['f','收藏'],['hot','必背'],['note','有筆記'],['dispute','爭議題'],['all','全部題目']]
+const bankBtn='<label class="file" for="bankFile">匯入私人題庫</label>'
+function home(t=0){
+ tab=t;review=-1
+ if(!B.length)return show(`<div class="hero"><small>111 – 114 年度　／　復健科專科醫師</small><h1>開始第一回練習</h1><p>797 題 · 28 個主題 · 原卷對照</p>${bankBtn}</div><article><h2>選取解壓縮後的 JSON</h2>完整版與輕量版均可使用。若先前已有紀錄，請用原本的瀏覽器與網址開啟。題庫只儲存在本機。</article>`)
+ let r=S.run,d=B.filter(q=>due(q.id)).length,n=B.filter(q=>rec(q.id).g+rec(q.id).w||rec(q.id).seen).length,now=S.history.filter(h=>h[0]===day())
+ show(`<nav>${['練習','模擬考','題庫','統計','設定'].map((l,i)=>`<button onclick="home(${i})" class="${i===t?'on':''}">${l}</button>`).join('')}</nav><div id="panel"></div>`)
+ let P=$('panel')
+ if(t===2)return library()
+ if(t===3)return stats()
+ if(t===4)return settings()
+ exam=t===1
+ let hero=exam?`<div class="hero"><small>EXAM　／　限時測驗</small><h1>模擬專科考試</h1>可跳題、改答及標記。交卷後才評分。若有計時，離開頁面也會繼續倒數。</div>`:`<section class="hero"><div class="row"><b>今日練習</b><small>已練 ${n} / ${B.length} 題</small></div><progress value="${n}" max="${B.length}"></progress><div class="stats">${[[now.length,'今日作答'],[d,'到期複習'],[B.filter(q=>weak(q.id)).length,'待加強'],[B.filter(q=>rec(q.id).w>=2).length,'重複錯題']].map(([v,l])=>`<div><strong>${v}</strong><small>${l}</small></div>`).join('')}</div>${d?'<button class="wide" onclick="quickDue()">複習到期題目 · 最多 20 題 →</button>':''}</section>`
+ P.innerHTML=hero+(r?`<article><button class="primary wide" onclick="quiz()">${r.end&&r.end<Date.now()?'查看到時成績':'繼續'+(r.exam?'模擬考':'練習')}　${r.picks.filter(Boolean).length} / ${r.ids.length} →</button></article>`:'')+`<article><h2>${exam?'選擇試卷':'安排練習'}</h2><div class="grid">${select('考試年度','yr',years,exam?'':year)}${select('主題','cat',[['','全部主題'],...topics().map(c=>[c,cats[c]+' · '+c])],exam?'':cat)}${exam?select('作答時間','mins',[[0,'不限時'],...[5,10,15,30,60,90,120,150,180,210,240].map(n=>[n,n+' 分鐘'])],mins):select('練習方式','mode',modes.slice(0,-1),mode)}${select('每回題數','size',[5,10,20,50,100,200,999].map(n=>[n,n===999?'全部':n+' 題']),exam?200:size)}</div><p id="info" class="mut"></p><button class="primary wide" id="go" onclick="begin()"></button></article>`+(S.last?`<button class="wide" onclick="results()">檢討上一回合</button>`:'')+(S.history.length&&Date.now()-(S.backup||0)>604800000?'<p class="block no">建議每週備份一次。 <button onclick="backup()">匯出進度</button></p>':'')
+ update()
+}
+function match(id,m){let x=rec(id);switch(m){case 'weak':return weak(id);case 'repeat':return x.w>=2;case 'due':return due(id);case 'new':return !(x.g+x.w||x.seen);case 'dispute':return !!(notices[id]||x.dispute||excluded(id));case 'f':case 'guess':case 'hot':case 'note':return !!x[m];default:return true}}
+function rank(a,b){return +weak(b)- +weak(a)||rec(b).w-rec(a).w||rec(a).s-rec(b).s||String(rec(a).due||'').localeCompare(rec(b).due||'')}
+function pool(){return B.filter(q=>(!$('yr').value||q.id.startsWith($('yr').value))&&(!$('cat').value||q.c===$('cat').value)&&(exam||match(q.id,mode))).map(q=>q.id)}
+function update(){
+ if(!exam){year=$('yr').value;cat=$('cat').value;mode=$('mode').value;size=+$('size').value}else mins=+$('mins').value
+ let ids=pool(),n=Math.min(ids.length,+$('size').value)
+ $('info').textContent='符合 '+ids.length+' 題'+(exam?($('yr').value?' · 依題號出題':' · 跨年隨機抽題')+'，未答計錯，爭議題預設不計分。':mode==='seq'&&n?' · 從 '+ids[offset(ids)]+' 開始，末題後循環。':mode==='repeat'?' · 包含已熟練題。':' · 答錯題會在本回再出現一次。')
+ $('go').disabled=!n;$('go').textContent=n?'開始'+(exam?'測驗':'練習')+'　'+n+' 題 →':'目前沒有符合的題目'
+}
+function offset(ids){return Math.max(0,ids.indexOf(S.cursor[year+'_'+cat]))}
+function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function begin(){
+ let ids=pool(),seq=null
+ if(!exam&&mode==='seq'){let i=offset(ids);ids=ids.slice(i).concat(ids.slice(0,i));seq={k:year+'_'+cat,list:ids}}
+ else if(!exam&&['due','weak','repeat'].includes(mode))ids.sort(rank)
+ else if(!exam||!$('yr').value)shuffle(ids)
+ start(ids.slice(0,+$('size').value),exam,seq)
+}
+function quickDue(){start(B.map(q=>q.id).filter(due).sort(rank).slice(0,20))}
+function start(ids,isExam=false,seq=null){
+ if(!ids.length||S.run&&!confirm('將結束未完成的回合。練習統計會保留，未交卷的模擬考將捨棄。'))return
+ S.run={v:2,ids,i:0,initial:ids.length,picks:[],flags:{},done:{},exam:isExam,seq,end:isExam&&mins?Date.now()+mins*60000:0}
+ review=-1;save();quiz()
+}
+function active(){return review>=0?S.last:S.run}
+function pos(){return review>=0?review:active().i}
+function go(i){if(review>=0)review=i;else{S.run.i=i;save()}quiz()}
 function quiz(){
-let r=S.run,q=current(),pick=r.picks[r.i],x=stat(q)
-show('<div class="row"><small>第 '+(r.i+1)+' / '+r.ids.length+' 題</small><button id="star" onclick="star()">'+(x.f?'★ 已收藏':'☆ 收藏')+'</button></div><progress value="'+(r.i+1)+'" max="'+r.ids.length+'"></progress><article><span class="chip">'+q.id+'　'+cats[q.c]+'</span><div class="stem">'+esc(q.q)+'</div>'+pics(q.f)+q.o.map((s,i)=>{let l=letters[i];return '<button class="opt '+(pick?l==q.a?'yes':l==pick?'no':'':'')+'" '+(pick?'disabled':'')+' onclick="answer('+i+')"><b>'+l+'</b><span>'+esc(s)+'</span></button>'}).join('')+'<div id="result"></div></article><div id="more"></div>')
-if(pick)reveal()}
-function star(){let q=current(),x=stat(q);x.f=!x.f;S.r[q.id]=x;save();$('star').textContent=x.f?'★ 已收藏':'☆ 收藏'}
-function answer(i){let r=S.run;if(r.picks[r.i])return
-let q=current(),x=stat(q),l=letters[i];if(l==q.a){x.g++;x.s++}else{x.w++;x.s=0}S.r[q.id]=x;r.picks.push(l);save()
-document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(letters[j]==q.a)b.classList.add('yes');else if(j==i)b.classList.add('no')});reveal();$('result').scrollIntoView({block:'center'})}
+ if(review<0&&expired())return
+ let r=active(),i=pos(),id=r.ids[i],q=by[id],l=r.picks[i],d=r.done[i],locked=!!d||review>=0,test=r.exam&&!locked
+ let stem=(id==='112-083'?'<details open><summary>前題病例 · 112-082</summary>'+esc(by['112-082'].q.split('請問:')[0])+'</details>':'')+esc(q.q)
+ show(`<div class="row"><span class="chip">${review>=0?'檢討':test?'模擬考':i>=r.initial?'再練一次':'練習'} · ${i+1} / ${r.ids.length}</span><span id="clock"></span><button onclick="mapView()">題號表</button></div><progress value="${r.picks.filter(Boolean).length}" max="${r.ids.length}"></progress><article><div class="row"><small>${id}　${cats[q.c]}</small>${locked?'':`<button id="flag" onclick="flag()">${r.flags[i]?'⚑ 不確定':'⚐ 標記不確定'}</button>`}</div><div class="stem">${stem}</div>${pics(q.f)}${q.o.map((s,k)=>{let a=letters[k];return `<button class="opt ${locked?(d.a===a?'yes':l===a?'no':''):l===a?'on':''}" ${locked?'disabled':''} onclick="pick('${a}')"><b>${a}</b><span>${esc(s)}</span></button>`}).join('')}<div id="result"></div></article><section id="detail"></section><footer>${i>0?'<button onclick="go(pos()-1)">上一題</button>':''}${test?'<button onclick="submitExam()">交卷</button>':''}${i+1<r.ids.length?`<button class="primary" onclick="go(pos()+1)">${l||locked?'下一題':'跳題'} →</button>`:review>=0?'<button class="primary" onclick="results()">回成績</button>':test?'<button class="primary" onclick="mapView()">檢查</button>':'<button class="primary" onclick="finishPractice()">完成練習</button>'}</footer>`)
+ if(locked)reveal();tick()
+}
+function flag(){let r=S.run;r.flags[r.i]=!r.flags[r.i];save();$('flag').textContent=r.flags[r.i]?'⚑ 不確定':'⚐ 標記不確定'}
+function mapView(){
+ let r=active();popup(`<p>已選 ${r.picks.filter(Boolean).length} / ${r.ids.length}　橘框為不確定</p><div class="map">${r.ids.map((id,i)=>`<button class="${pos()===i?'here':''} ${r.flags[i]?'flag':''} ${r.done[i]&&!r.done[i].skip&&r.done[i].a!==r.picks[i]?'no':r.picks[i]?'on':''}" onclick="go(${i})">${i+1}</button>`).join('')}</div>`)
+}
+function record(r,i){
+ let id=r.ids[i],x=edit(id),l=r.picks[i],a=solution(id),skip=excluded(id),good=a===l
+ if(r.done[i])return
+ let d=r.done[i]={a,skip}
+ if(skip){x.seen=true;return}
+ if(!x.g&&!x.w)x.first=good
+ x.seen=true;x.guess=!!r.flags[i]
+ if(good){x.g++;x.s=x.guess?0:x.s+1}else{x.w++;x.s=0}
+ x.due=day([1,3,7,14,30][Math.min(4,x.s)]);d.due=x.due
+ S.history.push([day(),id,good,l||'',a])
+ if(!good&&!r.exam&&i<r.initial&&!r.ids.slice(r.initial).includes(id))r.ids.push(id)
+}
+function pick(l){
+ if(expired())return
+ let r=S.run,i=r.i;if(r.done[i])return
+ r.picks[i]=l
+ if(r.exam){save();document.querySelectorAll('.opt').forEach((b,k)=>b.classList.toggle('on',letters[k]===l));document.querySelector('progress').value=r.picks.filter(Boolean).length;if(i<r.ids.length-1)document.querySelector('footer button:last-child').textContent='下一題 →';return}
+ record(r,i)
+ if(r.seq){let p=0;while(p<r.initial&&r.done[p])p++;S.cursor[r.seq.k]=r.seq.list[p%r.seq.list.length]}
+ save();quiz();$('result').scrollIntoView({block:'center'})
+}
 function reveal(){
-let r=S.run,q=current(),l=r.picks[r.i],x=stat(q),note={'112-072':'講義答案為 A，詳解另提及 D 亦可能成立。','113-020':'原稿標為 A?，請核對詳解。','114-093':'原稿標為 D?，請核對詳解。','111-031':'選項 F–J 依原順序改為 A–E。','111-049':'選項 K–O 依原順序改為 A–E。'}[q.id]
-$('result').innerHTML='<div class="'+(l==q.a?'yes':'no')+'"><b>'+(l==q.a?'答對了':'你選了 '+l)+'　｜　答案 '+q.a+'</b><br>'+esc(q.o[letters.indexOf(q.a)])+'</div><small>累計答錯 '+x.w+' 次　·　連續答對 '+x.s+' 次</small>'+(note?'<p>'+note+'</p>':'')
-$('more').innerHTML='<article class="ex"><h2>原卷詳解</h2><small>題目出自 PDF 第 '+q.p+' 頁，點圖可放大。</small><details><summary>展開文字版（排版以原圖為準）</summary><div class="text">'+esc(q.t)+'</div></details>'+pics(q.e)+'</article><footer><button class="primary wide" onclick="next()">'+(r.i+1==r.ids.length?'查看本回成績':'下一題 →')+'</button></footer>'}
-function next(){let r=S.run;if(!r.picks[r.i])return;if(++r.i<r.ids.length){save();return quiz()}
-let wrong=r.ids.filter((id,i)=>by[id].a!=r.picks[i]),n=r.ids.length;S.run=null;save()
-show('<section class="hero"><small>本回練習完成</small><h1>'+rate(n-wrong.length,n)+'　答對 '+(n-wrong.length)+' / '+n+' 題</h1><p>'+(wrong.length?'錯題已自動記錄。':'這一回全部答對！')+'</p><button class="primary wide" onclick="home()">回到練習首頁</button></section><div id="retry"></div>')
-if(wrong.length){$('retry').innerHTML='<article><button id="redo" class="primary wide">重練本回錯題 · '+wrong.length+' 題</button>'+wrong.map(id=>'<p class="item">'+id+'　'+esc(by[id].q)+'<br>你的答案 '+r.picks[r.ids.indexOf(id)]+'　正解 '+by[id].a+'</p>').join('')+'</article>';$('redo').onclick=()=>{size=999;start(wrong.map(id=>by[id]))}}}
-function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,...S})],{type:'application/json'}));a.download='PMR-progress-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-$('recordFile').onchange=async function(){try{let s=JSON.parse(await this.files[0].text()),r=s.run;if(s.version!==1||!Object.entries(s.r).every(([id,x])=>Object.hasOwn(by,id)&&[x.g,x.w,x.s].every(n=>Number.isSafeInteger(n)&&n>=0)&&typeof x.f=='boolean')||r&&(!Array.isArray(r.ids)||!r.ids.every(id=>Object.hasOwn(by,id))||!Number.isInteger(r.i)||!r.ids[r.i]||!Array.isArray(r.picks)||![r.i,r.i+1].includes(r.picks.length)||!r.picks.every(v=>typeof v=='string'&&/^[A-E]$/.test(v))))throw Error();if(confirm('將用備份取代目前進度，確定還原？')){S=s;save();home()}}catch{alert('請選取正確的進度備份。')}this.value=''}
-async function readBank(file){show('正在載入題庫與圖片，請稍候…');load(JSON.parse(await file.text()))}
-$('bankFile').onchange=async function(){let f=this.files[0];this.value='';try{await readBank(f)}catch{home();alert('請選取 Rehab_111-114.json 題庫檔。');return}
-try{let tx=db.transaction('bank','readwrite');tx.objectStore('bank').put(f.slice(),1);tx.onabort=()=>alert('題庫未能存入瀏覽器，下次請重新匯入。')}catch{alert('本次可用，下次請重新匯入題庫。')}}
-try{S=JSON.parse(localStorage.getItem('pmr1'))||S}catch{}
-try{let req=indexedDB.open('pmr-v1',1);req.onupgradeneeded=()=>req.result.createObjectStore('bank');req.onerror=()=>home();req.onsuccess=()=>{db=req.result;let get=db.transaction('bank').objectStore('bank').get(1);get.onerror=()=>home();get.onsuccess=()=>get.result?readBank(get.result).catch(()=>home()):home()}}catch{home()}
+ let r=active(),i=pos(),id=r.ids[i],q=by[id],d=r.done[i],l=r.picks[i],x=rec(id)
+ $('result').innerHTML=`<div class="block ${d.skip?'on':l===d.a?'yes':'no'}"><b>${d.skip?'本題不計分':!l?'未作答':l===d.a?'答對了':'你選了 '+l}　·　${d.a===q.a?'講義':'自訂'}答案 ${esc(d.a)}</b><br>${esc(q.o[letters.indexOf(d.a)])}</div>${notices[id]?'<p class="block no">'+notices[id]+'</p>':''}<small>累計錯 ${x.w} 次 · 連對 ${x.s} 次 ${d.due?' · 當次排定 '+esc(d.due):''}</small>`
+ $('detail').innerHTML=`<article id="memo"></article><article class="ex"><h2>原卷詳解</h2><small>題目出自 ${id.slice(0,3)} 年 PDF 第 ${q.p} 頁。文字與原圖有差異時請核對原卷。</small><details ${q.e.length?'':'open'}><summary>文字版詳解</summary><div class="text">${esc(q.t)}</div></details>${pics(q.e)}</article><article><h3>跨年度相似題</h3><small>依同科題幹關鍵字重疊排序，供延伸練習。</small>${related(q)}</article>`
+ memo()
+}
+function memo(){
+ let id=active().ids[pos()],x=rec(id)
+ $('memo').innerHTML=`<div class="tools">${[['f','★ 收藏'],['hot','必背'],['guess','不確定'],['dispute','爭議']].map(([k,v])=>`<button class="${x[k]?'on':''}" onclick="toggleMark('${k}')">${v}</button>`).join('')}</div><textarea rows="2" maxlength="3000" placeholder="記下容易混淆的觀念…（自動儲存）" oninput="edit('${id}').note=this.value;save()">${esc(x.note)}</textarea><details><summary>調整日後判分 · ${excluded(id)?'不計分':solution(id)}</summary>${select('只影響下次作答，歷史成績保留','keySel',[['','原設定（講義 '+by[id].a+'）'],['skip','排除計分'],...letters.split('').map(l=>[l,'指定 '+l])],x.exclude?'skip':x.ans||'','changeKey(this.value)')}</details>`
+}
+function changeKey(a){let x=edit(active().ids[pos()]);x.ans=a==='skip'?'':a;x.exclude=a?a==='skip':null;save();memo()}
+function toggleMark(k){let x=edit(active().ids[pos()]);x[k]=!x[k];if(k==='guess'&&x[k])x.due=day(1);save();memo()}
+function terms(s){return new Set([...s.toLowerCase().matchAll(/[a-z]{3,}|(?=([一-鿿]{2}))/g)].map(m=>m[1]||m[0]).filter(t=>!'下列 有關 相關 何者 敘述 正確 錯誤 關於 病人 一位 患者 何種 最適 適當 的敘 之敘 的是 the and'.split(' ').includes(t)))}
+function related(q){
+ let a=terms(q.q),arr=B.filter(z=>z.c===q.c&&z.id.slice(0,3)!==q.id.slice(0,3)).map(z=>{let b=terms(z.q),over=[...a].filter(w=>b.has(w));return [z,over.length/Math.sqrt(a.size*b.size),over]}).filter(t=>t[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3)
+ return arr.map(([z,_,w])=>`<details><summary>${z.id} · ${esc(w.slice(0,4).join(' / '))}</summary>${esc(z.q)}<button class="wide" onclick="queue('${z.id}',this)">加入收藏</button></details>`).join('')||'<p>未找到共用關鍵字。</p>'
+}
+function queue(id,b){edit(id).f=true;save();b.textContent='已收藏'}
+function finishPractice(){
+ let r=S.run,i=r.ids.findIndex((_,i)=>!r.done[i])
+ if(i>=0){if(confirm('還有未作答的題目，前往第一題未答題？'))go(i);return}
+ finish()
+}
+function submitExam(){let r=S.run;if(confirm('尚有 '+(r.ids.length-r.picks.filter(Boolean).length)+' 題未作答。交卷後未答計錯，確定交卷？'))finish()}
+function finish(){
+ let r=S.run;if(!r)return
+ if(r.exam)r.ids.forEach((_,i)=>record(r,i))
+ r.date=day();S.last=r;S.run=null;save();results()
+}
+function expired(){if(S.run?.end&&Date.now()>=S.run.end){finish();return true}return false}
+function tick(){if(expired())return;let el=$('clock');if(el&&S.run?.end&&review<0){let s=Math.ceil((S.run.end-Date.now())/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');el.className=s<300?'no':''}}
+setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();sync()}})
+function results(){
+ review=-1;let r=S.last,ids=r.ids.slice(0,r.initial),wrong=ids.filter((id,i)=>!r.done[i].skip&&r.done[i].a!==r.picks[i]),n=ids.filter((_,i)=>!r.done[i].skip).length
+ show(`<div class="hero"><small>${r.exam?'模擬考':'練習'} · ${esc(r.date)}</small><h1>${pct(n-wrong.length,n)}　答對 ${n-wrong.length} / ${n}</h1>不計分 ${ids.length-n} 題 · 追加複習 ${r.ids.length-ids.length} 題另計</div><article><div class="row"><h2>逐題檢討</h2><button onclick="home()">回首頁</button></div>${wrong.length?'<button id="redo" class="primary wide">重練本回錯題 · '+wrong.length+' 題</button>':''}<div class="tools"><button onclick="onlyWrong()">只看錯題</button><button onclick="results()">全部</button></div>${ids.map((id,i)=>`<div class="item ${wrong.includes(id)?'err':''}"><button class="wide ${r.done[i].skip?'':wrong.includes(id)?'no':'yes'}" onclick="review=${i};quiz()">${i+1}. ${id}　${r.flags[i]?'⚑ ':''}${r.picks[i]||'未答'} → ${r.done[i].a} ${r.done[i].skip?'不計分':''}<br>${esc(by[id].q.slice(0,48))}…</button></div>`).join('')}</article>`)
+ if(wrong.length)$('redo').onclick=()=>start(wrong)
+}
+function onlyWrong(){document.querySelectorAll('.item:not(.err)').forEach(e=>e.hidden=true)}
+function library(){
+ $('panel').innerHTML=`<article><h2>題庫與錯題本</h2><input id="find" type="search" placeholder="搜尋題號、題幹、選項或筆記" oninput="search=this.value;page=0;renderList()"><div class="grid">${select('清單','filter',[modes.at(-1),...modes.slice(2,-1)],filter,'filter=this.value;page=0;renderList()')}${select('主題','category',[['','全部主題'],...topics().map(k=>[k,cats[k]])],cat,'cat=this.value;page=0;renderList()')}</div><div id="list"></div></article>`
+ $('find').value=search;renderList()
+}
+function renderList(){
+ let ids=B.filter(q=>match(q.id,filter)&&(!cat||cat===q.c)&&(!search||[q.id,q.q,...q.o,rec(q.id).note||''].join(' ').toLowerCase().includes(search.toLowerCase().trim()))).map(q=>q.id)
+ if(['weak','repeat','due'].includes(filter))ids.sort(rank)
+ if(page*20>=ids.length)page=0
+ $('list').innerHTML=`<p class="mut">共 ${ids.length} 題 · 答錯後連續答對兩次即移出待加強，歷史錯次保留。</p><button id="batch" class="primary wide" ${ids.length?'':'disabled'}>練習本頁 · 最多 20 題</button>${ids.slice(page*20,page*20+20).map(id=>{let x=rec(id);return `<div class="item"><small>${id}　${cats[by[id].c]} · 錯 ${x.w} 次 · 連對 ${x.s} 次 ${x.f?'★':''} ${excluded(id)?'不計分':''}</small><button class="wide" onclick="start(['${id}'])">${esc(by[id].q.slice(0,75))}…</button><small>${esc(x.note)}</small></div>`}).join('')}<div class="row"><button onclick="page--;renderList();scrollTo(0,0)" ${page?'':'disabled'}>上一頁</button>${page+1} / ${Math.max(1,Math.ceil(ids.length/20))}<button onclick="page++;renderList();scrollTo(0,0)" ${(page+1)*20<ids.length?'':'disabled'}>下一頁</button></div>`
+ $('batch').onclick=()=>start(ids.slice(page*20,page*20+20))
+}
+const concepts=['神經性膀胱','尿路動力','吞嚥','失語','肌少症','骨質疏鬆','脊髓損傷','腦中風','腦外傷','腦性麻痺','截肢','輪椅','肌電圖','神經傳導','步態','運動處方','心臟復健','肺部復健','類風濕','失智','壓傷','超音波','肩旋轉','骨折','疼痛','痙攣','失禁','肩關節','膝關節','足踝','肘關節','周邊神經','巴金森','糖尿病','乳癌','腦傷','燒傷','電刺激','低背痛','膀胱','吞嚥障礙','cpet','vo2','aphasia','dysphagia','stroke','osteoporosis','sarcopenia','detrusor','amputation','spasticity','dementia','parkinson','rotator cuff','ultrasound','orthosis']
+function frequency(){
+ let counts=concepts.map(k=>{let b=B.filter(q=>q.q.toLowerCase().includes(k)),n=new Set(b.map(q=>q.id.slice(0,3))).size;return[k,b.length,n]}).filter(x=>x[2]>=2).sort((a,b)=>b[1]-a[1])
+ return '<article><h2>歷屆常見關鍵字</h2><small>按題幹含有指定字詞的題數排序，同題可能含多個詞。點選可查看相關題目。</small><div class="tools">'+counts.slice(0,20).map(([k,n,y])=>`<button onclick="search='${k}';filter='all';cat='';page=0;home(2)">${k} · ${n} 題 / ${y} 年</button>`).join('')+'</div></article>'
+}
+function stats(){
+ let H=S.history,first=B.map(q=>rec(q.id).first).filter(x=>typeof x==='boolean'),recent=H.slice(-100),days=Array.from({length:7},(_,i)=>day(i-6)).map(d=>[d,H.filter(h=>h[0]===d)]),max=Math.max(1,...days.map(x=>x[1].length)),tot=B.reduce(([g,n],q)=>{let x=rec(q.id);return[g+x.g,n+x.w+x.g]},[0,0])
+ let arr=topics().map(c=>{let b=B.filter(q=>q.c===c),g=0,n=0;for(let q of b){let x=rec(q.id);g+=x.g;n+=x.g+x.w}return {c,g,n,p:n?g/n:2}}).sort((a,b)=>a.p-b.p)
+ $('panel').innerHTML=`<section class="hero"><h2>答對率</h2><div class="stats"><div><strong>${pct(...tot)}</strong><small>累計 · ${tot[1]} 次</small></div><div><strong>${rate(first)}</strong><small>首次 · ${first.length} 題</small></div><div><strong>${rate(recent.map(h=>h[2]))}</strong><small>最近 ${recent.length} 次</small></div></div><small>首次僅計 V2 新作答的未練題。近期與趨勢含追加複習、交卷未答，不含排除題。</small></section><article><h2>近七天作答</h2><div class="bars">${days.map(([d,h])=>`<div>${h.length}次<i style="height:${2+96*h.length/max}px"></i>${rate(h.map(x=>x[2]))}<br>${d.slice(5)}</div>`).join('')}</div></article>${frequency()}<article><h2>各科弱點排名</h2><small>依累計答對率由低到高，點選主題練習。</small>${arr.map(({c,g,n,p})=>`<div class="item"><div class="row"><button onclick="cat='${c}';year='';mode='random';home()">${cats[c]}</button><span>${g} / ${n}　<b>${pct(g,n)}</b></span></div><div class="graph"><i style="width:${n?p*100:0}%"></i></div></div>`).join('')}</article>`
+}
+function settings(){
+ $('panel').innerHTML=`<article><h2>顯示與備份</h2><div class="grid"><button onclick="S.dark=!S.dark;prefs();save();settings()">${S.dark?'淺色':'深色'}模式</button>${select('題目字級','font',[16,18,20,22].map(n=>[n,n+' px']),S.font||18,'S.font=+this.value;prefs();save()')}</div><button class="primary" onclick="backup()">匯出進度</button> <label class="file" for="recordFile">還原進度</label><p class="mut">備份含筆記、作答與未完回合，不含題庫。支援 V1 與 V2。清除網站資料前請備份。</p><div id="offline"></div></article><article><h2>私人題庫 · 797 題</h2><p>${B[0].e.length?'完整圖文版':'輕量文字版'} · 114 年缺第 69–71 題。更新題庫會保留個人紀錄。</p>${bankBtn}<details><summary>題庫檢查與複習規則</summary>已檢查 797 個題號、五個選項、參考答案與詳解欄位。題首及詳解有疑義者預設排除，舊成績不追溯更動。<p>${Object.entries(notices).map(([id,n])=>esc(id+' '+n)).join('<br>')}</p>111-031、111-049 選項依原順序改標 A–E。考點及法規依當年度講義。<p>錯題本回追加一次，答錯或標記不確定者隔日複習。確定答對依連對次數排在 3、7、14、30 天後。到期日按本機日期。</p></details></article><article><h2>跨裝置同步（選用）</h2><p id="cloudState"></p><small>只同步進度與筆記，不上傳題庫。需先依隨附說明設定自己的 Supabase 專案。使用同一帳號，切換裝置前確認同步完成。</small><div id="auth"></div></article>`
+ $('offline').textContent=navigator.serviceWorker?.controller?'離線快取已啟用':'尚未確認離線快取，連網重新整理後再檢查。'
+ cloudUI()
+}
+function backup(){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,...S})],{type:'application/json'}));a.download='PMR-V2-'+day()+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);S.backup=Date.now();save()
+}
+$('recordFile').onchange=async function(){
+ try{let raw=JSON.parse(await this.files[0].text());if(![1,2].includes(raw.version))throw Error()
+ let s=normalize(raw);if(!confirm('用備份取代目前進度？建議先匯出現有紀錄。'))return
+ S=s;save();prefs();home()}catch{alert('無法讀取進度，請確認選取的是備份 JSON。')}this.value=''
+}
+function validBank(data){
+ if(!Array.isArray(data)||data.length!==797||new Set(data.map(q=>q.id)).size!==797||!data.every(q=>/^11[1-4]-\d{3}$/.test(q.id)&&+q.id.slice(4)>=1&&+q.id.slice(4)<=200&&!['114-069','114-070','114-071'].includes(q.id)&&Object.hasOwn(cats,q.c)&&typeof q.q==='string'&&q.q.trim()&&Array.isArray(q.o)&&q.o.length===5&&q.o.every(s=>typeof s==='string'&&s.trim())&&typeof q.a==='string'&&/^[A-E]$/.test(q.a)&&Number.isInteger(q.p)&&typeof q.t==='string'&&q.t.trim()&&Array.isArray(q.f)&&Array.isArray(q.e)&&[...q.e,...q.f].every(s=>typeof s==='string'&&/^[a-zA-Z0-9+/=]+$/.test(s))))throw Error()
+}
+async function readBank(file){
+ show('正在讀取 797 題與圖片…');let data=JSON.parse(await file.text());validBank(data)
+ B=data.sort((a,b)=>a.id.localeCompare(b.id));by=Object.fromEntries(B.map(q=>[q.id,q]))
+ if(!S){
+ let raw=localStorage.getItem(key)||localStorage.getItem('pmr1')
+ S=normalize(raw?JSON.parse(raw):{r:{}});stamp=S.updated||0
+ if(!localStorage.getItem(key)&&raw){save();$('msg').textContent='已帶入 V1 進度，原版紀錄仍保留。'}
+ }
+ prefs();home();tick();sync()
+}
+$('bankFile').onchange=async function(){
+ let f=this.files[0];this.value='';if(!f)return
+ try{await readBank(f)}catch{home();alert('請先解壓縮，再選取完整或輕量版題庫 JSON。');return}
+ try{let tx=db.transaction('bank','readwrite');tx.objectStore('bank').put(f.slice(),1);tx.onabort=()=>alert('未能保存題庫，下次需重新匯入。')}catch{alert('本次可用，下次請重新匯入。')}
+}
+function boot(){
+ try{let req=indexedDB.open('pmr-v1',1);req.onupgradeneeded=()=>req.result.createObjectStore('bank');req.onerror=()=>home();req.onsuccess=()=>{db=req.result;let get=db.transaction('bank').objectStore('bank').get(1);get.onerror=()=>home();get.onsuccess=()=>get.result?readBank(get.result).catch(()=>{show('讀取失敗。原紀錄保留，請重新載入或檢查瀏覽器儲存空間。')}):home()}}catch{home()}
+}
+// Optional private progress sync. Authentication is kept in sessionStorage only.
+let auth=null,statusText='未連線 · 本機模式',timer,conflict=false
+try{auth=JSON.parse(sessionStorage.getItem('pmr-session'))}catch{}
+function statusMsg(t){statusText=t;if($('cloudState'))$('cloudState').textContent=t;if($('syncTag'))$('syncTag').textContent=auth?t:''}
+function cloudUI(){
+ statusMsg(statusText)
+ $('auth').innerHTML=auth?'<div class="tools"><button onclick="sync()">立即同步</button><button onclick="disconnect()">中斷連線</button></div><p class="mut">登入只保留在此分頁的工作階段。</p>':`<form onsubmit="connect(event)"><input required id="project" placeholder="專案代碼（只填小寫英數）" pattern="[a-z0-9]{10,40}"><input required id="pub" placeholder="sb_publishable_… 公開金鑰" pattern="sb_publishable_.+"><input required type="email" autocomplete="username" id="mail" placeholder="電子郵件"><input required id="pw" type="password" autocomplete="current-password" placeholder="專案使用者密碼"><button class="primary wide">登入並同步進度</button></form>`
+}
+async function connect(ev){
+ ev.preventDefault()
+ let base='https://'+$('project').value+'.supabase.co',pub=$('pub').value
+ try{
+ let res=await fetch(base+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:pub,'Content-Type':'application/json'},body:JSON.stringify({email:$('mail').value,password:$('pw').value})})
+ if(!res.ok)throw Error()
+ let data=await res.json()
+ auth={base,pub,token:data.access_token,uid:data.user.id}
+ sessionStorage.setItem('pmr-session',JSON.stringify(auth));cloudUI();sync()
+ }catch{statusMsg('登入失敗，請確認專案、帳號與網路。')}
+}
+function disconnect(){sessionStorage.removeItem('pmr-session');auth=null;conflict=false;statusMsg('已中斷 · 進度保留於本機');if($('auth'))cloudUI()}
+function schedule(){clearTimeout(timer);if(auth){statusMsg('尚未同步');timer=setTimeout(sync,1800)}}
+async function sync(){
+ if(!auth||!S||saving||conflict||!B.length||!navigator.onLine)return
+ saving=true
+ let a=auth,start=S.updated||0,meta='pmr-sync-'+a.uid,mark=JSON.parse(localStorage.getItem(meta)||'{}')
+ const api=async(method,query,payload)=>{
+ let res=await fetch(a.base+'/rest/v1/pmr_progress'+query,{method,headers:{apikey:a.pub,Authorization:'Bearer '+a.token,Prefer:'return=representation','Content-Type':'application/json'},body:payload?JSON.stringify(payload):undefined})
+ if(res.status===401){disconnect();throw Error('登入逾時，請重新登入。')}
+ if(!res.ok)throw Error('尚未同步，請檢查網路、資料表或重新登入。')
+ return res.json()}
+ try{
+ let query='?owner=eq.'+a.uid,rows=await api('GET',query+'&select=rev'),rev=rows[0]?.rev||0
+ if(a!==auth||start!==(S.updated||0))return
+ if(rev&&mark.rev!==rev){
+ let changed=mark.local!==start&&(start||Object.keys(S.r).length||S.run)
+ if(changed||S.run&&$('clock')){
+ conflict=true;statusMsg('兩端紀錄不同，等待選擇');popup('<h2>兩端進度不同</h2><p>已暫停同步。匯出本機備份後，再選要保留的版本。兩份紀錄不會相加。</p><button id="local">以本機覆蓋雲端</button> <button id="remote">改用雲端</button> <button onclick="disconnect();$(\'pop\').close()">維持本機</button>')
+ $('local').onclick=()=>{if(confirm('確定以本機取代雲端？')){backup();localStorage.setItem(meta,JSON.stringify({rev,local:-1}));conflict=false;$('pop').close();sync()}}
+ $('remote').onclick=()=>{if(confirm('確定以雲端取代本機？')){backup();localStorage.setItem(meta,JSON.stringify({rev:0,local:S.updated}));conflict=false;home(4);sync()}}
+ return
+ }
+ let [row]=await api('GET',query+'&rev=eq.'+rev+'&select=payload')
+ if(!row||start!==(S.updated||0)||a!==auth)return
+ let incoming=normalize(row.payload)
+ localStorage.setItem(key,JSON.stringify(incoming));S=incoming;stamp=S.updated||0;localStorage.setItem(meta,JSON.stringify({rev,local:stamp}));prefs();home()
+ }else if(mark.local!==start||!rev){
+ let out=await api(rev?'PATCH':'POST',rev?query+'&rev=eq.'+rev:'',{owner:a.uid,rev:rev+1,payload:S})
+ if(!out.length)throw Error('雲端已有變更，請再次同步。')
+ localStorage.setItem(meta,JSON.stringify({rev:rev+1,local:start}))
+ }
+ if(a===auth&&start===(S.updated||0))statusMsg('已同步 · '+new Date().toLocaleTimeString())
+ }catch(e){statusMsg('未同步 · '+e.message)}
+ finally{saving=false;if(auth&&!conflict&&start!==(S.updated||0)&&statusText==='尚未同步')schedule()}
+}
+setInterval(()=>{if(!document.hidden)sync()},45000)
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{})
+boot()
 </script></html>
